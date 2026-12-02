@@ -59,6 +59,10 @@ If the user wants to see the designs with their own title on them:
 5. `node "ROOT/build.mjs" ./<slug> --no-pdf`. Fix every warning and every OVERFLOW line: cut words first, split the slide second, never shrink the type. Build again until clean.
 6. Look at `./<slug>/out/<slug>-<lang>-sheet.png` yourself (for one slide: `node "ROOT/tools/shot.mjs" ./<slug>/out/<slug>-ar.html <n>`). Fix what looks wrong, then send the sheet to the user and wait for their OK.
 7. `node "ROOT/build.mjs" ./<slug>` writes the PDF(s). Send the PDF and say in one or two lines: slide count, design, which offer, and any part the sources did not cover.
+8. Social post (Arabic, needs the Arabic deck built). Add a `post` block to deck.json:
+   - `"body"`: one paragraph in the Najdeah-writes voice, humanized: what the slides explain (main topics, English terms kept) and where the content comes from. No hype, no sales pitch.
+   - Optional: `"headline"` (image title, default "شرائح " + cover title; keep it short and plain, two lines at most), `"line"` (short line under the pages), `"slides"` (two slide numbers shown behind the cover), `"url"` (default `najdeah.com/free/<slug>/`).
+   Run `node "ROOT/tools/post.mjs" ./<slug>`. It writes `./<slug>/out/<slug>-post.png` (1080×1350) and `<slug>-post.txt`, which opens with "ملف مجاني للتحميل: …" and ends with the download link. Look at the PNG (headline no more than two lines, nothing cut), then send the PNG and paste the post text.
 
 ## Never
 

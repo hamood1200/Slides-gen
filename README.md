@@ -102,6 +102,20 @@ node tools/pick-offer.mjs decks/my-topic
 
 To force one: `"offer": "ppa-guide"`. To leave it out: `"offer": "none"`. Products and their keywords live in `offers/catalogue.json`. See `offers/README.md` to add a new one.
 
+## A post for the deck
+
+After the Arabic deck is built, add a `post` block to deck.json and run:
+
+```bash
+node tools/post.mjs decks/my-topic
+```
+
+```json
+"post": { "body": "تشرح الشرائح ... (one paragraph)", "headline": "optional", "line": "optional", "slides": [12, 24] }
+```
+
+You get `<slug>-post.png` (1080×1350, the cover and two slides on a coloured ground with the logo and the link) and `<slug>-post.txt`, which starts with "ملف مجاني للتحميل: …" and ends with the download link.
+
 ## Writing rules
 
 All text is written in the Najdeah voice (`skills/Najdeah-writes.md`) and checked with the humanizer skill (`skills/humanizer/`). Refresh the humanizer from GitHub with `node tools/sync-humanizer.mjs`.

@@ -15,7 +15,7 @@ Any engineering field is in scope, not only solar. Sister repo: hamood1200/Books
 
 ## The workflow
 
-The same five steps every time, in this order. Colleagues run it through the `slides` skill (`skills/slides/SKILL.md`, `/slides-gen:slides` once the plugin is installed); inside this repo follow it by hand.
+The same six steps every time, in this order. Colleagues run it through the `slides` skill (`skills/slides/SKILL.md`, `/slides-gen:slides` once the plugin is installed); inside this repo follow it by hand.
 
 1. **Topic and language.** Ask what the deck is about and which language (ar / en / both). Pick the discipline yourself from the topic.
 2. **Sources.** Ask for the sources: files, PDFs, links, notes. **Content comes only from them.** No outside facts, numbers or standards; if a slide needs something the sources do not have, tell the user and leave it out (or ask for another source). Cite them on a closing "المراجع" / "References" slide.
@@ -28,6 +28,7 @@ The same five steps every time, in this order. Colleagues run it through the `sl
    - `node build.mjs <deck> --no-pdf`. Fix every warning and every OVERFLOW line (cut words, then split; never shrink type).
    - Look at `<out>/<slug>-<lang>-sheet.png` (and `node tools/shot.mjs <out>/<slug>-ar.html <n>` for one slide). Show the sheet and wait for approval.
    - `node build.mjs <deck>` writes the PDF(s).
+6. **Social post.** Add `"post": {"body": "..."}` to deck.json (one humanized paragraph: what the slides explain and where it comes from; optional `headline`, `line`, `slides`, `url`), then `node tools/post.mjs <deck>`. It writes `<out>/<slug>-post.png` (1080×1350: logo, headline, cover and two slides as tilted pages, "مجاناً · بدون تسجيل", slide count, link) and `<slug>-post.txt` ("ملف مجاني للتحميل: …", the paragraph, the link).
 
 Decks can live anywhere. Inside this repo (`decks/<slug>/`) output goes to `out/<slug>/`; anywhere else it goes to `<deck>/out/`. Image paths resolve against the deck folder, then the current folder, then this repo.
 
@@ -67,6 +68,7 @@ When the user supplies a reference PDF (a catalogue or a standard), take figures
 | `theme/slides.css` | the base look, design 1 (see below) |
 | `theme/themes/`, `themes.json`, `gallery-*.png` | the other nine designs, their list, the picker image |
 | `tools/themes.mjs` | draws the design picker |
+| `tools/post.mjs` | the Arabic social post (image + text) for a built deck |
 | `lib/chart.mjs` | bar and line charts as inline SVG |
 | `tools/find-photo.mjs` | open-licence photo search and download with credit |
 | `brand/` | logo, fonts, photos, presenter details (`brand.json`), offer product art |
